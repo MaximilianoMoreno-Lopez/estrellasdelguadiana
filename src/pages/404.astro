@@ -1,0 +1,68 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Arrow from '../components/Arrow.astro';
+import { contactoHref } from '../lib/site.js';
+import { estrella } from '../lib/estrella.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+---
+
+<BaseLayout title="Página no encontrada">
+  <section class="page-hero error">
+    <div class="container error-grid">
+      <div class="error-texto">
+        <p class="eyebrow">Error 404</p>
+        <h1>Por aquí no hay camino</h1>
+        <p class="lead">La página que buscas no existe o ha cambiado de sitio.</p>
+        <div class="error-acciones">
+          <a class="btn btn-primary" href={`${base}/`}>Volver al inicio <Arrow /></a>
+          <a class="btn btn-ghost" href={contactoHref(base)}>Escríbenos</a>
+        </div>
+      </div>
+
+      <svg class="error-arte" viewBox="0 0 600 400" aria-hidden="true" focusable="false">
+        <defs>
+          <clipPath id="arco-404"><path d="M40 400 V230 C40 110 160 24 300 24 C440 24 560 110 560 230 V400Z" /></clipPath>
+          <linearGradient id="cielo-404" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f3dcc0" />
+            <stop offset="1" stop-color="#faf1e4" />
+          </linearGradient>
+        </defs>
+        <g clip-path="url(#arco-404)">
+        <rect width="600" height="400" fill="url(#cielo-404)" />
+        <circle cx="300" cy="172" r="74" fill="none" stroke="#e3a83a" stroke-opacity=".28" stroke-width="1.5" />
+        <path d={estrella(300, 168, 46, 20)} fill="#e3a83a" stroke="#e3a83a" stroke-width="4" stroke-linejoin="round" />
+        <path d="M0 214 L70 198 L140 206 L220 178 L290 200 L360 174 L440 198 L520 184 L600 194 V400 H0Z" fill="#eadcc4" />
+        <path d="M0 228 L90 216 L170 222 L250 206 L330 218 L410 204 L500 216 L600 210 V400 H0Z" fill="#d9c7a8" />
+        <path d="M0 236 C150 226 450 226 600 236 V400 H0Z" fill="#9db487" />
+        <path d="M0 244 C150 236 450 236 600 244 V266 C450 258 150 258 0 266Z" fill="#8cb6cc" />
+        <g fill="none" stroke="#e3a83a" stroke-width="2.4" stroke-linecap="round"><path d="M284 252 q8 -3 16 0 t16 0" /></g>
+        <path d="M232 400 C252 350 270 300 286 274 L316 274 C330 300 350 350 370 400Z" fill="#f1e8da" stroke="#d4c1ad" stroke-width="1.5" />
+        <path d="M286 274 H316" stroke="#b9a48e" stroke-width="2" stroke-linecap="round" />
+        <g stroke="#1d4e6b" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M336 312 V238" fill="none" />
+          <path d="M310 240 H366 L376 249 L366 258 H310Z" fill="#fffdf9" />
+          <path d="M362 266 H306 L296 275 L306 284 H362Z" fill="#fffdf9" />
+        </g>
+        <g stroke="#e3a83a" stroke-width="2" stroke-linecap="round">
+          <path d="M322 249 H352" />
+          <path d="M314 275 H344" />
+        </g>
+        </g>
+        <path d="M40 400 V230 C40 110 160 24 300 24 C440 24 560 110 560 230 V400Z" fill="none" stroke="#d4c1ad" stroke-width="1.5" />
+      </svg>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .error { padding: clamp(40px, 6vw, 88px) 0 clamp(48px, 6vw, 88px); }
+  .error-grid { display: grid; gap: 32px; align-items: center; }
+  .error-arte { width: 100%; max-width: 420px; height: auto; display: block; justify-self: center; order: -1; }
+  .error-acciones { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  @media (min-width: 860px) {
+    .error-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 64px; }
+    .error-arte { max-width: 560px; order: 0; }
+  }
+</style>

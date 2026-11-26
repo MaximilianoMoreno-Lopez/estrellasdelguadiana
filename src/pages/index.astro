@@ -1,0 +1,286 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { ORG, contactoHref } from '../lib/site.js';
+import { estrella } from '../lib/estrella.js';
+import Arrow from '../components/Arrow.astro';
+import NewsCard from '../components/NewsCard.astro';
+import MarcaOrnamento from '../components/MarcaOrnamento.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const noticias = (await getCollection('noticias'))
+  .sort((a, b) => b.data.date.localeCompare(a.data.date))
+  .slice(0, 3);
+
+// Pictogramas propios en una rejilla de 32 px, trazo fino y extremos redondeados.
+const ejes = [
+  {
+    titulo: 'Cultura y patrimonio',
+    texto: 'Impulsamos la vida cultural local y ponemos en valor el patrimonio cultural, natural y etnográfico de Extremadura.',
+    icon: '<path d="M4 28h24"/><path d="M6 28V14M26 28V14"/><path d="M11 28v-6a5 5 0 0 1 10 0v6"/><path d="M3.5 14h25L16 5.5z"/>',
+    tono: 'icon-oro',
+  },
+  {
+    titulo: 'Juventud y Europa',
+    texto: 'Queremos que la gente joven participe en la vida social, cultural, económica y política, y que Erasmus+ y el Cuerpo Europeo de Solidaridad estén a su alcance.',
+    icon: '<path d="M4 25h24"/><path d="M10.5 25a5.5 5.5 0 0 1 11 0"/><path d="M8 29.5c2-1.6 4.5-2.4 8-2.4s6 .8 8 2.4"/><circle cx="6.8" cy="17" r=".9" fill="currentColor"/><circle cx="10" cy="11.6" r=".9" fill="currentColor"/><circle cx="16" cy="9.4" r=".9" fill="currentColor"/><circle cx="22" cy="11.6" r=".9" fill="currentColor"/><circle cx="25.2" cy="17" r=".9" fill="currentColor"/>',
+    tono: 'icon-rio',
+  },
+  {
+    titulo: 'Igualdad e inclusión',
+    texto: 'Trabajamos por la igualdad entre mujeres y hombres, la interculturalidad y la inclusión de los colectivos más vulnerables.',
+    icon: '<path d="M16 27.5S5 21 4 13.2C3.4 8.5 6.6 5.5 10.2 5.5c2.6 0 4.6 1.6 5.8 3.8 1.2-2.2 3.2-3.8 5.8-3.8 3.6 0 6.8 3 6.2 7.7C27 21 16 27.5 16 27.5z"/><path d="M9 14.5c3 0 6-.6 9.5-3"/>',
+    tono: '',
+  },
+  {
+    titulo: 'Pueblos con futuro',
+    texto: 'Acercamos cultura, formación, movilidad y tecnología digital a los municipios rurales, y apoyamos un desarrollo sostenible del campo extremeño.',
+    icon: '<path d="M16 29v-9"/><path d="M16 20c-1 0-2.5-.6-3-1.8-2.7.9-6.4-.6-6.6-3.8-2.2-.9-2.6-4.4-.2-5.6.2-3 3.4-4.5 5.8-3.3C13.5 3.6 18.5 3.6 20 5.5c2.4-1.2 5.6.3 5.8 3.3 2.4 1.2 2 4.7-.2 5.6-.2 3.2-3.9 4.7-6.6 3.8-.5 1.2-2 1.8-3 1.8z"/><path d="M4 29h24"/>',
+    tono: '',
+  },
+];
+
+// Ojos del puente romano: arcos repetidos de lado a lado, como el de Mérida.
+const arcos = Array.from({ length: 21 }, (_, i) => -20 + i * 72);
+// Encinas de la dehesa: [x, y, escala]
+const encinas = [[90, 382, .8], [260, 372, 1], [420, 378, .7], [700, 376, .9], [860, 366, 1.1], [1240, 362, .9], [1380, 368, .8]];
+---
+
+<BaseLayout>
+  <section class="hero">
+    <div class="container hero-inner">
+      <p class="eyebrow">Asociación sociocultural · Extremadura</p>
+      <h1>Cultura, juventud y Europa a orillas del <em>Guadiana</em></h1>
+      <p class="lead">
+        Somos una asociación sin ánimo de lucro nacida en Mérida en noviembre de 2026. Trabajamos para que la
+        cultura, la formación y las oportunidades europeas lleguen a toda Extremadura, también a sus pueblos.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href={`${base}/que-hacemos/`}>Qué hacemos <Arrow /></a>
+        <a class="btn btn-ghost" href={contactoHref(base)}>Escríbenos</a>
+      </div>
+    </div>
+
+    <svg class="hero-landscape" viewBox="0 0 1440 480" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+      <defs>
+        <radialGradient id="hero-estrella-g" cx=".5" cy=".4" r=".6">
+          <stop offset="0" stop-color="#f7d27f" />
+          <stop offset=".7" stop-color="#e3a83a" />
+          <stop offset="1" stop-color="#d4922b" />
+        </radialGradient>
+      </defs>
+
+      <g class="hero-estrella">
+        <circle cx="1090" cy="200" r="150" fill="none" stroke="#e3a83a" stroke-opacity=".16" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <circle cx="1090" cy="200" r="108" fill="none" stroke="#e3a83a" stroke-opacity=".3" stroke-width="1.5" vector-effect="non-scaling-stroke" />
+        <circle cx="1090" cy="200" r="86" fill="#e3a83a" opacity=".12" />
+        <path d={estrella(1090, 200, 72, 31)} fill="url(#hero-estrella-g)" stroke="#e3a83a" stroke-width="6" stroke-linejoin="round" />
+      </g>
+
+      <path d="M0 330 C120 324 230 326 340 316 L430 306 L520 312 L610 294 L700 298 L780 272 L860 280 L940 246 L1010 262 L1060 252 L1100 258 L1160 222 L1240 196 L1320 214 L1440 200 V480 H0Z" fill="#ecdcc2" />
+      <path d="M0 356 C150 346 290 350 430 340 L540 330 L640 336 L740 318 L830 324 L920 300 L990 308 L1060 290 L1120 300 L1200 280 L1290 292 L1370 282 L1440 288 V480 H0Z" fill="#d6c09e" />
+
+      <path d="M0 384 C220 356 420 360 640 376 S1080 350 1440 366 V480 H0Z" fill="#6f8f52" />
+      {encinas.map(([x, y, k]) => (
+        <g transform={`translate(${x} ${y}) scale(${k})`}>
+          <rect x="-3" y="-6" width="6" height="22" rx="2" fill="#2f5229" />
+          <ellipse cx="0" cy="-14" rx="34" ry="17" fill="#3f6b3a" />
+          <ellipse cx="-10" cy="-20" rx="16" ry="9" fill="#4e7a3a" />
+        </g>
+      ))}
+
+      <g class="puente">
+        <rect x="0" y="402" width="1440" height="34" fill="#c9a77a" />
+        <rect x="0" y="398" width="1440" height="6" fill="#b48f62" />
+        {arcos.map((x) => (
+          <path d={`M${x} 438 V424 A24 15 0 0 1 ${x + 48} 424 V438Z`} fill="#123349" />
+        ))}
+      </g>
+
+      <rect x="0" y="436" width="1440" height="44" fill="#1d4e6b" />
+      <g fill="none" stroke="#5e9cbc" stroke-width="2.4" stroke-linecap="round" stroke-opacity=".7">
+        <path d="M60 452 q20 -6 40 0 t40 0" />
+        <path d="M330 464 q20 -6 40 0 t40 0 t40 0" />
+        <path d="M640 450 q20 -6 40 0 t40 0" />
+        <path d="M1290 460 q20 -6 40 0 t40 0" />
+      </g>
+      <g class="reflejo" fill="none" stroke="#e3a83a" stroke-linecap="round">
+        <path d="M1052 450 q9.5 -5 19 0 t19 0 t19 0 t19 0" stroke-width="4" />
+        <path d="M1064 461 q6.5 -4 13 0 t13 0 t13 0" stroke-width="3.4" stroke-opacity=".8" />
+        <path d="M1074 471 q4 -3 8 0 t8 0 t8 0" stroke-width="2.8" stroke-opacity=".6" />
+      </g>
+    </svg>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Qué nos mueve</p>
+        <h2>Cuatro ejes de trabajo</h2>
+      </div>
+      <div class="ejes">
+        {ejes.map((e) => (
+          <article class="eje reveal">
+            <div class:list={['icon', e.tono]}>
+              <svg width="30" height="30" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={e.icon} />
+            </div>
+            <h3>{e.titulo}</h3>
+            <p>{e.texto}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt lomas">
+    <div class="container split">
+      <div>
+        <p class="eyebrow">Dónde trabajamos</p>
+        <h2 class="quien">
+          Desde <span class="rango">Mérida</span> para toda Extremadura
+        </h2>
+      </div>
+      <div class="split-texto">
+        <p>
+          Nuestro ámbito es autonómico. Queremos reducir las desigualdades territoriales en el acceso a la cultura,
+          la formación, la movilidad y las tecnologías digitales, así que una parte importante de lo que hacemos
+          ocurre en los municipios rurales.
+        </p>
+        <p>
+          Trabajamos con jóvenes, con mujeres y con colectivos vulnerables, y contamos con que participen en los
+          proyectos desde el principio, no solo como público.
+        </p>
+        <a class="link-flecha" href={`${base}/quienes-somos/`}>Conoce a la asociación <Arrow /></a>
+      </div>
+    </div>
+  </section>
+
+  {noticias.length > 0 && (
+    <section class="section">
+      <div class="container">
+        <div class="section-head section-head--fila">
+          <div>
+            <p class="eyebrow">Actualidad</p>
+            <h2>Lo último</h2>
+          </div>
+          <a class="link-flecha" href={`${base}/actualidad/`}>Todas las noticias <Arrow /></a>
+        </div>
+        <div class:list={['grid', noticias.length < 3 ? 'grid-2' : 'grid-3']}>
+          {noticias.map((n, i) => (
+            <NewsCard href={`${base}/actualidad/${n.id}/`} titulo={n.data.title} descripcion={n.data.description} fecha={n.data.date} indice={i} />
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="cta">
+    <MarcaOrnamento class="cta-marca" tono="claro" />
+    <div class="container cta-inner">
+      <p class="eyebrow eyebrow-claro">Participa</p>
+      <h2>¿Te sumas?</h2>
+      <p>Si vives en Extremadura y quieres participar, proponer una actividad o colaborar como entidad, escríbenos.</p>
+      <a class="btn btn-oro" href={contactoHref(base)}>{ORG.email || 'Contacta con nosotros'} <Arrow /></a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    /* El tope mantiene casi la proporción 1440:480 del dibujo para que la estrella no se recorte en pantallas anchas */
+    --land-h: clamp(240px, 36vw, 720px);
+    position: relative;
+    overflow: hidden;
+    padding: clamp(48px, 7vw, 100px) 0 calc(var(--land-h) - 16px);
+    background-color: #f4e6d3;
+    background-image:
+      var(--grano),
+      radial-gradient(ellipse 55% 60% at 78% 60%, rgba(241, 196, 110, .34), transparent 70%),
+      linear-gradient(180deg, #e9e6dc 0%, #f5ead9 48%, #faf2e6 100%);
+  }
+  @media (min-width: 960px) {
+    .hero { padding-bottom: clamp(220px, 17vw, 320px); }
+  }
+  .hero-inner { position: relative; z-index: 1; }
+  .hero h1 { max-width: 14ch; margin-bottom: .4em; }
+  .hero h1 em {
+    font-style: italic;
+    font-weight: 440;
+    color: var(--rio);
+    letter-spacing: -.01em;
+    padding-right: .04em;
+  }
+  .hero .lead { max-width: 50ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+  .hero-landscape {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--land-h);
+    display: block;
+    pointer-events: none;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-estrella { animation: aparece 1.4s var(--ease) .2s both; }
+    .reflejo { animation: brilla 4s ease-in-out 1.6s infinite; }
+    @keyframes aparece { from { transform: translateY(40px); opacity: 0; } to { transform: none; opacity: 1; } }
+    @keyframes brilla { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+  }
+
+  .ejes { display: grid; gap: 40px 32px; }
+  @media (min-width: 640px) { .ejes { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 1040px) { .ejes { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; } }
+  .eje { border-top: 1.5px solid var(--borde-fuerte); padding-top: 28px; }
+  .eje h3 { margin-bottom: .5em; }
+  .eje p { font-size: 1rem; line-height: 1.62; color: var(--gris); margin: 0; }
+  @media (max-width: 639px) {
+    .ejes { gap: 28px; }
+    .eje { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; align-items: center; padding-top: 22px; }
+    .eje .icon { width: 48px; height: 48px; margin: 0; }
+    .eje .icon svg { width: 28px; height: 28px; }
+    .eje h3 { margin: 0; }
+    .eje p { grid-column: 1 / -1; margin-top: 12px; }
+  }
+
+  .split { display: grid; gap: 28px; }
+  @media (min-width: 880px) { .split { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 72px; align-items: center; } }
+  .quien { font-size: clamp(1.7rem, 1.3rem + 1.4vw, 2.3rem); line-height: 1.15; margin: 0; }
+  .rango {
+    display: block;
+    margin: .1em 0 .12em;
+    font-size: clamp(3.6rem, 2.4rem + 5vw, 6.4rem);
+    line-height: .95;
+    font-weight: 300;
+    font-style: italic;
+    color: var(--rio);
+    letter-spacing: -.03em;
+  }
+  .split-texto p { font-size: 1.08rem; }
+  .split-texto .link-flecha { margin-top: 8px; }
+
+  .section-head--fila { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 32px; max-width: none; }
+
+  .cta {
+    position: relative;
+    overflow: hidden;
+    background-color: var(--rio);
+    background-image: radial-gradient(ellipse 70% 80% at 85% 110%, rgba(227, 168, 58, .22), transparent 60%);
+    color: #eaf2f7;
+    padding: clamp(80px, 10vw, 128px) 0 calc(clamp(80px, 10vw, 128px) + clamp(36px, 4.5vw, 64px));
+    margin-bottom: calc(-1 * clamp(36px, 4.5vw, 64px));
+  }
+  .cta :global(.cta-marca) {
+    position: absolute;
+    right: clamp(-80px, -4vw, -20px);
+    bottom: -6%;
+    width: clamp(260px, 38vw, 520px);
+    height: auto;
+    opacity: .14;
+    pointer-events: none;
+  }
+  .cta h2 { color: #fff; font-size: clamp(2rem, 1.4rem + 2.2vw, 3.1rem); }
+  .cta-inner { position: relative; text-align: center; max-width: 760px; display: flex; flex-direction: column; align-items: center; }
+  .cta-inner > p:not(.eyebrow) { font-size: 1.15rem; max-width: 54ch; margin-bottom: 1.8em; }
+  .cta :focus-visible { outline-color: #fff; box-shadow: 0 0 0 7px rgba(227, 168, 58, .35); }
+</style>

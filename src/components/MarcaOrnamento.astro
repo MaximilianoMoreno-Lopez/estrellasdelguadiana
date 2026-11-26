@@ -1,0 +1,27 @@
+---
+// La marca del logo (estrella y ondas) sin el nombre, como ornamento grande. Mismos trazos que Logo.astro.
+import { estrella } from '../lib/estrella.js';
+interface Props {
+  class?: string;
+  tono?: 'rio' | 'claro';
+}
+const { class: clase, tono = 'rio' } = Astro.props;
+const d = estrella(60, 30, 25, 11);
+---
+
+<svg class:list={['marca-orn', tono, clase]} viewBox="4 2 112 92" aria-hidden="true" focusable="false">
+  <path d={d} fill="#E3A83A" stroke="#E3A83A" stroke-width="3" stroke-linejoin="round" />
+  <g fill="none" stroke-linecap="round" stroke-width="6.5">
+    <path class="mo-a" d="M10 66 q12.5 -7 25 0 t25 0 t25 0 t25 0" />
+    <path d="M50 76.5 q5 -2.6 10 0 t10 0" stroke="#E3A83A" stroke-width="5" />
+    <path class="mo-b" d="M10 87 q12.5 -7 25 0 t25 0 t25 0 t25 0" />
+  </g>
+</svg>
+
+<style>
+  .marca-orn { display: block; overflow: visible; }
+  .marca-orn .mo-a { stroke: #2B7397; }
+  .marca-orn .mo-b { stroke: #4E7A3A; }
+  .marca-orn.claro .mo-a { stroke: #8CC3DE; }
+  .marca-orn.claro .mo-b { stroke: #A9CB8C; }
+</style>

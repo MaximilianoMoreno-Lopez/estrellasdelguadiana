@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ORG } from '../lib/site.js';
+
+const nif = ORG.nif ? `con NIF ${ORG.nif}` : 'con NIF pendiente de asignación';
+const registro = ORG.registro ? `inscrita en el ${ORG.registro}` : 'en trámite de inscripción en el Registro de Asociaciones de Extremadura';
+import PageHero from '../components/PageHero.astro';
+---
+
+<BaseLayout title="Política de privacidad">
+  <PageHero eyebrow="Legal" title="Política de privacidad" motivo="horizonte" compacta />
+
+  <section class="section">
+    <div class="container editorial">
+      <div class="ed-row">
+        <h2>Responsable del tratamiento</h2>
+        <div class="ed-body">
+          <p>
+            {ORG.nombreLegal}, {nif}, con domicilio social en {ORG.ciudad}.{ORG.email && <> Contacto <a href={`mailto:${ORG.email}`}>{ORG.email}</a>.</>}
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Qué datos tratamos</h2>
+        <div class="ed-body">
+          <p>
+            Esta web no tiene formularios, no pide registro y no usa cookies propias ni de análisis. Solo tratamos los
+            datos que nos envías por correo electrónico, que usamos para responderte y, si participas en nuestras
+            actividades, para gestionar tu participación.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Base legal y conservación</h2>
+        <div class="ed-body">
+          <p>
+            Tratamos tus datos con tu consentimiento, al escribirnos, o porque son necesarios para gestionar la
+            actividad en la que participas. Los guardamos el tiempo necesario para ello y para cumplir nuestras
+            obligaciones legales, y no los cedemos a terceros salvo obligación legal o cuando sea imprescindible para
+            la actividad, por ejemplo a la entidad que coordina un proyecto Erasmus+, y siempre informándote antes.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Tus derechos</h2>
+        <div class="ed-body">
+          <p>
+            Puedes pedir el acceso, la rectificación, la supresión, la limitación o la portabilidad de tus datos, u
+            oponerte a su tratamiento, escribiendo {ORG.email ? <>a <a href={`mailto:${ORG.email}`}>{ORG.email}</a></> : 'a la asociación'}. Si crees que no
+            hemos atendido bien tu petición, puedes reclamar ante la Agencia Española de Protección de Datos
+            (<a href="https://www.aepd.es" rel="noopener">aepd.es</a>).
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Alojamiento</h2>
+        <div class="ed-body">
+          <p>
+            La web está alojada en GitHub Pages (GitHub, Inc.), que puede registrar datos técnicos de las visitas, como
+            la dirección IP, por motivos de seguridad.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

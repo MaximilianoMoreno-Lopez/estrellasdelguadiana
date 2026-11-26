@@ -1,0 +1,116 @@
+---
+// Cabecera de las páginas interiores. Texto a la izquierda y, abajo, un paisaje tonal extremeño
+// (sierra, dehesa con encinas, el río y la estrella) que cambia ligeramente según el motivo de cada página.
+import { estrella } from '../lib/estrella.js';
+interface Props {
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  motivo?: 'pueblo' | 'camino' | 'rio' | 'estrella' | 'horizonte';
+  compacta?: boolean;
+}
+const { eyebrow, title, lead, motivo = 'horizonte', compacta = false } = Astro.props;
+
+const estrellas = {
+  pueblo: { x: 1120, y: 92, r: 30 },
+  camino: { x: 1300, y: 86, r: 30 },
+  rio: { x: 1150, y: 90, r: 32 },
+  estrella: { x: 1185, y: 92, r: 40 },
+  horizonte: { x: 1268, y: 90, r: 28 },
+};
+const e = estrellas[motivo];
+// Encinas de la dehesa: copa ancha y tronco corto.
+const encinas = motivo === 'rio' ? [] : [[640, 222, 1], [905, 214, .8], [1385, 214, .9]];
+---
+
+<section class:list={['page-hero', `ph-${motivo}`, { 'page-hero--compacta': compacta }]}>
+  <div class="container ph-inner">
+    <slot name="antes" />
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+
+  <svg class="ph-paisaje" viewBox="0 0 1440 260" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">
+    <g class="ph-sol">
+      {motivo === 'estrella' && (
+        <>
+          <circle cx={e.x} cy={e.y} r={e.r + 46} fill="none" stroke="#e3a83a" stroke-opacity=".16" stroke-width="1.5" />
+          <circle cx={e.x} cy={e.y} r={e.r + 24} fill="none" stroke="#e3a83a" stroke-opacity=".3" stroke-width="1.5" />
+        </>
+      )}
+      <circle cx={e.x} cy={e.y} r={e.r + 12} fill="#e3a83a" opacity=".14" />
+      <path d={estrella(e.x, e.y, e.r, e.r * .44)} fill="#e3a83a" stroke="#e3a83a" stroke-width="3" stroke-linejoin="round" />
+    </g>
+
+    <path d="M0 212 C140 206 260 210 380 202 L470 196 L560 200 L660 186 L740 190 L820 168 L890 176 L960 146 L1020 158 L1090 122 L1150 134 L1220 104 L1290 124 L1360 112 L1440 122 V260 H0Z" fill="#eadcc4" />
+    <path d="M0 228 C160 220 300 224 440 216 L540 210 L640 214 L740 200 L830 206 L920 188 L990 196 L1070 174 L1140 184 L1220 166 L1300 180 L1380 170 L1440 176 V260 H0Z" fill="#d9c7a8" />
+    <path d="M0 240 C220 222 440 226 660 236 S1100 214 1440 228 V260 H0Z" fill="#cdd8c1" />
+
+    {encinas.map(([x, y, k]) => (
+      <g fill="#93a986" transform={`translate(${x} ${y}) scale(${k})`}>
+        <rect x="-2" y="-4" width="4" height="12" rx="1" />
+        <ellipse cx="0" cy="-10" rx="17" ry="9" />
+      </g>
+    ))}
+
+    {motivo === 'rio' && (
+      <>
+        <path d="M0 236 C260 224 520 228 760 236 S1180 222 1440 230 V260 H0Z" fill="#b9d4e2" />
+        <g fill="none" stroke="#8cb6cc" stroke-width="2.4" stroke-linecap="round">
+          <path d="M120 240 q20 -5 40 0 t40 0" />
+          <path d="M520 238 q20 -5 40 0 t40 0 t40 0" />
+          <path d="M880 234 q20 -5 40 0 t40 0" />
+        </g>
+        <path d={`M${e.x - 22} 240 q11 -4 22 0 t22 0`} fill="none" stroke="#e3a83a" stroke-width="3" stroke-linecap="round" />
+      </>
+    )}
+
+    {motivo === 'pueblo' && (
+      <g class="ph-pueblo" fill="#f7f2ea" stroke="#5f7d8e" stroke-width="1.6" stroke-linejoin="round" transform="translate(110 0)">
+        <path d="M968 230 v-12 l9 -7 l9 7 v12z" />
+        <path d="M990 230 v-16 l11 -8 l11 8 v16z" />
+        <path d="M1016 230 v-30 l5 -6 l5 6 v30z" />
+        <path d="M1021 190 v-6" />
+        <path d="M1030 230 v-11 l8 -6 l8 6 v11z" />
+        <path d="M1050 230 v-14 l10 -7 l10 7 v14z" />
+        <path d="M1074 230 v-9 l7 -5 l7 5 v9z" />
+      </g>
+    )}
+
+    {motivo === 'camino' && (
+      <path d="M560 252 C700 246 760 232 860 228 S1060 214 1150 196 S1260 140 1290 118" fill="none" stroke="#1d4e6b" stroke-opacity=".45" stroke-width="2" stroke-linecap="round" stroke-dasharray="1 8" vector-effect="non-scaling-stroke" />
+    )}
+
+    <path d="M0 252 C320 240 640 244 900 250 S1300 238 1440 246 V260 H0Z" fill="#faf6ef" />
+  </svg>
+</section>
+
+<style>
+  .page-hero {
+    /* El tope deja casi la proporción 1440:260 para que la estrella no se recorte en pantallas anchas */
+    --ph-h: clamp(110px, 19vw, 420px);
+    padding: clamp(44px, 7vw, 96px) 0 calc(var(--ph-h) + 4px);
+  }
+  .page-hero--compacta { --ph-h: clamp(80px, 11vw, 160px); padding-top: clamp(40px, 5vw, 72px); }
+  .page-hero--compacta .ph-sol { display: none; }
+  .ph-inner { position: relative; z-index: 1; }
+  .ph-paisaje {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -1px;
+    width: 100%;
+    height: var(--ph-h);
+    display: block;
+    pointer-events: none;
+  }
+  @media (min-width: 960px) {
+    .page-hero { padding-bottom: calc(var(--ph-h) * .5 + 8px); }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ph-sol { animation: ph-amanecer 1.2s var(--ease) .15s both; }
+    @keyframes ph-amanecer { from { transform: translateY(14px); opacity: 0; } to { transform: none; opacity: 1; } }
+  }
+</style>

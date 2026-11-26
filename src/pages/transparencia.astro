@@ -1,0 +1,103 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import { ORG, JUNTA, contactoHref } from '../lib/site.js';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<BaseLayout title="Transparencia" description="Datos de la entidad, junta directiva y documentación de la Asociación Sociocultural Estrellas del Guadiana.">
+  <PageHero
+    eyebrow="Transparencia"
+    title="Cuentas claras"
+    lead="Quiénes somos legalmente, quién nos representa y cómo nos organizamos."
+    motivo="horizonte"
+  />
+
+  <section class="section">
+    <div class="container editorial">
+      <div class="ed-row">
+        <div class="ed-side">
+          <h2>Datos de la entidad</h2>
+          <p class="sello" aria-hidden="true"><span>Constituida</span><strong>13·11·2026</strong><span>Mérida</span></p>
+        </div>
+        <div class="ed-body ed-tabla">
+          <table class="data-table">
+            <tbody>
+              <tr><th scope="row">Denominación</th><td>{ORG.nombreLegal}</td></tr>
+              <tr><th scope="row">Naturaleza</th><td>Asociación sin ánimo de lucro (Ley Orgánica 1/2002, de 22 de marzo, reguladora del Derecho de Asociación)</td></tr>
+              <tr><th scope="row">Constitución</th><td>{ORG.fechaConstitucion}, en Mérida</td></tr>
+              <tr><th scope="row">Inscripción</th><td>{ORG.registro || 'Pendiente de inscripción en el Registro de Asociaciones de Extremadura'}</td></tr>
+              <tr><th scope="row">NIF</th><td>{ORG.nif || 'Pendiente de asignación'}</td></tr>
+              <tr><th scope="row">Domicilio social</th><td>{ORG.ciudad}</td></tr>
+              <tr><th scope="row">Ámbito</th><td>Autonómico (Extremadura)</td></tr>
+              <tr><th scope="row">Ejercicio</th><td>Año natural, con cierre el 31 de diciembre</td></tr>
+              {ORG.email && <tr><th scope="row">Contacto</th><td>{ORG.email}</td></tr>}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Junta directiva</h2>
+        <div class="ed-body ed-tabla">
+          <table class="data-table">
+            <tbody>
+              {JUNTA.map((p) => <tr><th scope="row">{p.cargo}</th><td>{p.nombre}</td></tr>)}
+            </tbody>
+          </table>
+          <p class="nota">Designada en el acta fundacional por un mandato de cuatro años. Los cargos no son remunerados.</p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Financiación</h2>
+        <div class="ed-body">
+          <p>
+            Nos financiamos con las cuotas de las personas socias, con subvenciones y donativos de entidades públicas
+            y privadas y con los ingresos de nuestras actividades. Cualquier beneficio se dedica íntegramente a
+            nuestros fines y nunca se reparte entre las personas socias.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Documentación</h2>
+        <div class="ed-body">
+          <p>
+            Acabamos de nacer. Publicaremos aquí los estatutos una vez inscritos, y la memoria de actividades y las
+            cuentas del primer ejercicio en cuanto los apruebe la Asamblea General. Mientras tanto, puedes
+            <a href={contactoHref(base, 'Solicitud de documentación')}>pedirnos cualquier documento</a>.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .ed-tabla { max-width: none; }
+  .ed-tabla td { font-size: 1rem; }
+  .nota { margin: 14px 0 0; font-size: .92rem; color: var(--gris); }
+  .sello {
+    display: none;
+    width: 140px;
+    height: 140px;
+    margin: 32px 0 0 10px;
+    border-radius: 50%;
+    border: 1.5px dashed rgba(29, 78, 107, .55);
+    outline: 1px solid rgba(29, 78, 107, .2);
+    outline-offset: 5px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    color: var(--rio);
+    transform: rotate(-8deg);
+    transform-origin: left center;
+    text-align: center;
+  }
+  .sello span { font-size: .62rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+  .sello strong { font-family: var(--serif); font-size: 1.12rem; font-weight: 600; line-height: 1.1; }
+  @media (min-width: 960px) { .sello { display: flex; } }
+</style>

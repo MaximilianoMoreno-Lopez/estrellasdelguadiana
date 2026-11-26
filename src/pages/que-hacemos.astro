@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { ORG, contactoHref } from '../lib/site.js';
+import PageHero from '../components/PageHero.astro';
+import Arrow from '../components/Arrow.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+
+// Actividades del artículo 4 de los estatutos, agrupadas.
+const lineas = [
+  {
+    titulo: 'Cultura, formación y ocio',
+    texto: 'Actividades culturales, formativas, de ocio y de sensibilización, abiertas a la gente del barrio y del pueblo, pensadas para que cualquiera pueda participar.',
+  },
+  {
+    titulo: 'Proyectos europeos',
+    texto: 'Diseñamos proyectos de juventud, educación y formación y participamos en los de otras entidades, sobre todo dentro de Erasmus+ y del Cuerpo Europeo de Solidaridad.',
+  },
+  {
+    titulo: 'Acompañamiento e inclusión',
+    texto: 'Acompañamos y apoyamos a colectivos vulnerables, y contamos con ellos como participantes de pleno derecho en todos nuestros proyectos.',
+  },
+  {
+    titulo: 'Oportunidades en los pueblos',
+    texto: 'Llevamos formación, cultura y movilidad internacional a los municipios rurales, con iniciativas de dinamización, alfabetización digital y apoyo al emprendimiento rural.',
+  },
+  {
+    titulo: 'Patrimonio extremeño',
+    texto: 'Difundimos y ayudamos a conservar el patrimonio cultural, natural y etnográfico de Extremadura, de los monumentos de Mérida a las tradiciones de cada pueblo.',
+  },
+  {
+    titulo: 'Contenidos digitales',
+    texto: 'Creamos y difundimos contenidos en medios digitales y otras plataformas para contar lo que hacemos y para que la información llegue más lejos.',
+  },
+];
+---
+
+<BaseLayout title="Qué hacemos" description="Cultura, proyectos europeos, inclusión, oportunidades en los pueblos, patrimonio y contenidos digitales. Así trabaja Estrellas del Guadiana en Extremadura.">
+  <PageHero
+    eyebrow="Qué hacemos"
+    title="De lo local a lo europeo"
+    lead="Cultura, educación no formal y oportunidades europeas para la gente de Extremadura, en la ciudad y en el medio rural."
+    motivo="pueblo"
+  />
+
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Líneas de trabajo</p>
+        <h2>Seis maneras de hacer las cosas</h2>
+      </div>
+      <ol class="lineas grid grid-3">
+        {lineas.map((l, i) => (
+          <li class="card linea reveal">
+            <span class="num" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h3>{l.titulo}</h3>
+            <p>{l.texto}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section class="section section-alt lomas">
+    <div class="container como">
+      <div>
+        <p class="eyebrow">Cómo trabajamos</p>
+        <h2>Aprender haciendo</h2>
+      </div>
+      <div class="como-texto">
+        <p>
+          Partimos de la educación no formal, aprendiendo en grupo y desde lo que cada persona trae. Evaluamos lo
+          que hacemos y adaptamos los proyectos sobre la marcha para responder a los retos sociales de cada
+          momento, porque lo que funciona en Mérida no siempre sirve igual en un pueblo de la Siberia extremeña.
+        </p>
+        <p>Estamos preparando nuestras primeras actividades. ¿Quieres organizar algo con nosotros en tu municipio, tu centro o tu entidad?</p>
+        <a class="btn btn-primary" href={contactoHref(base, 'Colaborar con Estrellas del Guadiana')}>{ORG.email || 'Escríbenos'} <Arrow /></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .lineas { list-style: none; padding: 0; margin: 0; }
+  .linea { overflow: hidden; }
+  .num {
+    display: block;
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: 2.9rem;
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    color: var(--oro-texto);
+    letter-spacing: -.02em;
+    margin-bottom: 18px;
+  }
+  .num::after {
+    content: '';
+    display: block;
+    width: 28px;
+    height: 3px;
+    margin-top: 14px;
+    border-radius: 2px;
+    background: var(--estrella);
+  }
+  .linea p { color: var(--gris); }
+  /* Reserva dos líneas de título para que el texto de las tarjetas de una fila arranque a la misma altura */
+  @media (min-width: 720px) { .linea h3 { min-height: 2.5em; } }
+  @media (max-width: 719px) {
+    .lineas { gap: 14px; }
+    .linea { display: grid; grid-template-columns: auto 1fr; column-gap: 12px; align-items: baseline; padding: 20px; }
+    .linea .num { font-size: 1.6rem; margin: 0; }
+    .linea .num::after { display: none; }
+    .linea h3 { margin-bottom: .4em; }
+    .linea p { grid-column: 1 / -1; }
+  }
+
+  .como { display: grid; gap: 24px; }
+  @media (min-width: 880px) { .como { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 72px; } }
+  .como h2 { margin: 0; }
+  .como-texto { max-width: 62ch; }
+  .como-texto p:first-child { font-size: 1.15rem; line-height: 1.6; }
+  .como-texto .btn { margin-top: 8px; }
+</style>

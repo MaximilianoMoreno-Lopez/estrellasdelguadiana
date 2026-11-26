@@ -1,0 +1,65 @@
+---
+// Logo de Estrellas del Guadiana: una estrella dorada sobre el río y su reflejo en el agua.
+// Las dos ondas son el Guadiana (azul) y la dehesa extremeña (verde).
+// Versión horizontal para cabecera y pie. La misma marca está en public/favicon.svg y public/logo.svg.
+import { estrella } from '../lib/estrella.js';
+interface Props {
+  claro?: boolean; // para fondos oscuros
+}
+const { claro = false } = Astro.props;
+const d = estrella(60, 30, 25, 11);
+---
+
+<span class:list={['logo', { claro }]}>
+  <svg class="marca" viewBox="4 2 112 92" aria-hidden="true" focusable="false">
+    <path d={d} fill="#E3A83A" stroke="#E3A83A" stroke-width="3" stroke-linejoin="round" />
+    <g fill="none" stroke-linecap="round" stroke-width="6.5">
+      <path class="onda-rio" d="M10 66 q12.5 -7 25 0 t25 0 t25 0 t25 0" />
+      <path d="M50 76.5 q5 -2.6 10 0 t10 0" stroke="#E3A83A" stroke-width="5" />
+      <path class="onda-dehesa" d="M10 87 q12.5 -7 25 0 t25 0 t25 0 t25 0" />
+    </g>
+  </svg>
+  <span class="texto">
+    <span class="pre">Estrellas del</span>
+    <span class="word">Guadiana</span>
+  </span>
+</span>
+
+<style>
+  .logo {
+    --l-rio: #2B7397;
+    --l-dehesa: #4E7A3A;
+    --l-pre: #1D4E6B;
+    --l-word: #142E40;
+    display: inline-flex;
+    align-items: center;
+    gap: .38em;
+    line-height: 1;
+  }
+  .claro {
+    --l-rio: #8CC3DE;
+    --l-dehesa: #A9CB8C;
+    --l-pre: var(--estrella);
+    --l-word: #fff;
+  }
+  .marca { height: 1.75em; width: auto; flex: none; overflow: visible; }
+  .onda-rio { stroke: var(--l-rio); }
+  .onda-dehesa { stroke: var(--l-dehesa); }
+  .texto { display: grid; justify-items: start; }
+  .pre {
+    font-family: var(--serif);
+    font-style: italic;
+    font-weight: 500;
+    font-size: .46em;
+    letter-spacing: .01em;
+    margin-bottom: .08em;
+    padding-left: .06em;
+    color: var(--l-pre);
+  }
+  .word {
+    font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Helvetica, sans-serif;
+    font-weight: 800;
+    letter-spacing: -.035em;
+    color: var(--l-word);
+  }
+</style>

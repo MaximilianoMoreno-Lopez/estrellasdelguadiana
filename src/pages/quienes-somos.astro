@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { JUNTA } from '../lib/site.js';
+import PageHero from '../components/PageHero.astro';
+
+// Fines del artículo 3 de los estatutos.
+const fines = [
+  'Desarrollar y promocionar la actividad cultural local.',
+  'Promover la interculturalidad, la diversidad y la ciudadanía europea.',
+  'Empoderar a la juventud en la vida social, cultural, económica y política.',
+  'Promover la igualdad de oportunidades entre mujeres y hombres.',
+  'Promover la participación y presencia de la mujer en la vida política, económica, cultural y social.',
+  'Favorecer la inclusión social de colectivos vulnerables.',
+  'Poner en valor el patrimonio cultural, natural y etnográfico de Extremadura.',
+  'Reducir las desigualdades territoriales en el acceso a la cultura, la formación, la movilidad y las tecnologías digitales.',
+  'Impulsar el desarrollo sostenible del medio rural extremeño.',
+  'Actuar como agentes de cambio para contribuir a la justicia social y ecológica.',
+];
+
+const tonos = ['', 'avatar-dehesa', 'avatar-oro'];
+const iniciales = (n: string) => n.split(' ').slice(0, 2).map((p) => p[0]).join('');
+---
+
+<BaseLayout title="Quiénes somos" description="Estrellas del Guadiana se constituyó en Mérida el 13 de noviembre de 2026. Conoce nuestra misión, nuestros fines y a la junta directiva.">
+  <PageHero
+    eyebrow="Quiénes somos"
+    title="Una asociación nueva con raíces en Extremadura"
+    lead="Nacimos en Mérida a finales de 2026 para sumar cultura, oportunidades y participación a la vida de la región."
+    motivo="rio"
+  />
+
+  <section class="section">
+    <div class="container editorial">
+      <div class="ed-row">
+        <h2>Nuestra historia</h2>
+        <div class="ed-body">
+          <p class="entradilla">
+            La Asociación Sociocultural Estrellas del Guadiana se constituyó en Mérida el 13 de noviembre de 2026.
+            Ese día sus tres socios fundadores firmamos el acta fundacional y aprobamos los estatutos.
+          </p>
+          <p>
+            Somos una asociación sin ánimo de lucro, creada al amparo de la Ley Orgánica 1/2002 reguladora del
+            Derecho de Asociación, por tiempo indefinido y con ámbito autonómico. Nos movemos por Extremadura con un
+            pie en lo local y otro en Europa.
+          </p>
+          <p>
+            El nombre lo dice casi todo. El Guadiana atraviesa la región y une ciudades y pueblos, y queremos que
+            las oportunidades viajen igual, de un sitio a otro, sin quedarse por el camino.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Nuestra misión</h2>
+        <div class="ed-body">
+          <p class="mision">
+            Que vivir en cualquier rincón de Extremadura no signifique tener menos acceso a la cultura, la formación
+            ni a Europa, y que la gente joven, las mujeres y los colectivos vulnerables sean protagonistas de su
+            territorio.
+          </p>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Nuestros fines</h2>
+        <div class="ed-body ed-body--ancho">
+          <p>Así los recogen nuestros estatutos.</p>
+          <ol class="fines">
+            {fines.map((f) => <li>{f}</li>)}
+          </ol>
+        </div>
+      </div>
+
+      <div class="ed-row">
+        <h2>Cómo nos organizamos</h2>
+        <div class="ed-body">
+          <p>
+            El órgano supremo es la Asamblea General, de la que forman parte todas las personas socias en igualdad
+            y que decide por mayoría. Se reúne al menos una vez al año. Entre asambleas, la Junta Directiva gestiona
+            y representa a la asociación. Sus cargos se eligen cada cuatro años y no son remunerados.
+          </p>
+          <p>
+            Puede hacerse socia cualquier persona, física o jurídica, interesada en nuestros fines. Las personas
+            mayores de catorce años no emancipadas necesitan el consentimiento de su familia o tutores.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt lomas">
+    <div class="container">
+      <div class="section-head">
+        <p class="eyebrow">Equipo</p>
+        <h2>Junta directiva</h2>
+      </div>
+      <div class="grid grid-3">
+        {JUNTA.map((p, i) => (
+          <article class="card person reveal">
+            <div class:list={['avatar', tonos[i % tonos.length]]} aria-hidden="true">
+              <svg class="avatar-arco" viewBox="0 0 88 88" focusable="false"><path d="M6.8 65.5 A43 43 0 0 0 84.4 29.3" /></svg>
+              <span>{iniciales(p.nombre)}</span>
+            </div>
+            <h3>{p.nombre}</h3>
+            <p class="cargo">{p.cargo}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .entradilla { font-size: 1.2rem; line-height: 1.55; color: var(--tinta); }
+  .mision {
+    font-family: var(--serif);
+    font-optical-sizing: auto;
+    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
+    line-height: 1.38;
+    font-weight: 400;
+    color: var(--rio);
+    letter-spacing: -.01em;
+    padding-left: 24px;
+    border-left: 3px solid var(--estrella);
+  }
+  .ed-body--ancho { max-width: none; }
+  .fines {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+    counter-reset: fin;
+    display: grid;
+    gap: 0 40px;
+  }
+  @media (min-width: 640px) { .fines { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .fines li {
+    counter-increment: fin;
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    align-items: baseline;
+    padding: 16px 0;
+    border-top: 1px solid var(--borde);
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  .fines li::before {
+    content: counter(fin, decimal-leading-zero);
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.3rem;
+    font-weight: 400;
+    color: var(--oro-texto);
+  }
+
+  .avatar {
+    position: relative;
+    width: 76px; height: 76px; border-radius: 50%;
+    display: grid; place-items: center;
+    background: var(--rio); color: #fff;
+    font-family: var(--serif); font-size: 1.45rem; font-weight: 500; letter-spacing: .02em;
+    margin: 6px 0 22px 6px;
+  }
+  .avatar-dehesa { background: var(--dehesa); }
+  .avatar-oro { background: var(--oro-texto); }
+  .avatar-arco { position: absolute; left: -6px; top: -6px; width: 88px; height: 88px; overflow: visible; }
+  .avatar-arco path { fill: none; stroke: var(--estrella); stroke-width: 2; stroke-linecap: round; }
+  .person h3 { margin-bottom: .15em; }
+  .cargo { color: var(--dehesa); font-weight: 700; font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; }
+  @media (max-width: 719px) {
+    .person { display: grid; grid-template-columns: 64px 1fr; column-gap: 18px; align-items: center; }
+    .avatar { grid-row: 1 / span 2; width: 64px; height: 64px; font-size: 1.25rem; margin: 6px 0 6px 0; }
+    .avatar-arco { width: 76px; height: 76px; }
+    .person h3 { align-self: end; }
+    .person .cargo { align-self: start; margin-bottom: 0; }
+    .person p:not(.cargo) { grid-column: 1 / -1; margin-top: 16px; }
+  }
+</style>
