@@ -25,7 +25,7 @@ Cada push a `main` construye y publica la web con GitHub Actions (`.github/workf
 | Páginas | `src/pages/` |
 | Noticias (un `.md` por noticia) | `src/content/noticias/` |
 | Colores y tipografía | `src/styles/global.css` |
-| Logo | `src/components/Logo.astro`, `public/favicon.svg` y los PNG de `public/` |
+| Logo | `src/lib/marca.js` (geometría y colores), `src/components/Logo.astro` y los PNG de `public/` |
 
 ## Cuando llegue el NIF, la inscripción o el correo
 
@@ -48,12 +48,12 @@ Texto en Markdown.
 
 ## Logo
 
-Los PNG del logo se regeneran con `bash scripts/marca.sh` (Windows con Chrome instalado).
+El logo lleva los colores de la bandera de Extremadura y va siempre sobre el azul #2F75B5, porque las puntas
+blancas no se ven sobre fondo claro. Los PNG se regeneran con `bash scripts/marca.sh` (Windows con Chrome instalado).
 
 | Archivo | Uso |
 | --- | --- |
-| `public/logo.png` | Logo horizontal, fondo transparente, para fondos claros |
-| `public/logo-oscuro.png` | Logo horizontal para fondos oscuros |
+| `public/logo.png` | Logo horizontal sobre el azul de marca |
 | `public/logo-cuadrado.png` | Perfil de redes sociales |
 | `public/icono-512.png` | Solo la marca, para avatares pequeños |
 | `public/og-image.png` | Imagen que sale al compartir la web |

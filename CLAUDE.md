@@ -20,11 +20,15 @@ en `astro.config.mjs` y la URL de `public/robots.txt`.
 - Sin proyectos europeos concedidos todavía: no poner el emblema de la UE hasta que haya uno.
 
 ## Logo
-Estrella dorada sobre dos ondas (azul Guadiana y verde dehesa) con su reflejo dorado entre ellas, y
-"Estrellas del" en Fraunces cursiva sobre "Guadiana" en Bricolage Grotesque 800. Vector en
-`src/components/Logo.astro`; colores #E3A83A, #2B7397, #4E7A3A, #1D4E6B, #142E40. Favicon en
-`public/favicon.svg`. Los PNG de `public/` (logo, logo-oscuro, logo-cuadrado, icono-512, apple-touch-icon,
-og-image) se regeneran con `bash scripts/marca.sh` desde `scripts/marca.html`.
+Estrella de cinco puntas dibujada como cinco V sueltas (misma construcción que la marca de Estrella del Rif),
+con los colores de la bandera de Extremadura: verde arriba, blanco en los brazos y negro abajo, y dos ondas
+blancas del Guadiana en el centro. Va SIEMPRE sobre el azul de marca #2F75B5 (`--marca`), sin bordes ni sello:
+por eso la cabecera y el pie de la web son de ese azul. Lo eligió la junta a partir de un boceto propio
+(noviembre de 2026); no sustituirlo.
+- Geometría y colores en `src/lib/marca.js` (fuente única). `Logo.astro` y `MarcaOrnamento.astro` la usan.
+- `bash scripts/marca.sh` regenera `public/favicon.svg` y los PNG (logo, logo-cuadrado, icono-512,
+  apple-touch-icon, og-image) desde `scripts/marca.html`.
+- La estrella dorada del paisaje de la portada es ilustración, no la marca.
 
 ## Estilo de los textos
 Sin guiones largos, sin emojis decorativos y sin abusar de los dos puntos. Español cercano.

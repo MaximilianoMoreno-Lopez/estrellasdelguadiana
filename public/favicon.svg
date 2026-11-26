@@ -1,9 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Marca de Estrellas del Guadiana para favicon: estrella sobre el río, de noche. Trazos más gruesos que en el logo para que se lean a 16 px. -->
-  <rect width="64" height="64" rx="14" fill="#173F59"/>
-  <path d="M32.0 8.0 L36.4 18.9 L48.2 19.7 L39.1 27.3 L42.0 38.8 L32.0 32.5 L22.0 38.8 L24.9 27.3 L15.8 19.7 L27.6 18.9Z" fill="#E3A83A" stroke="#E3A83A" stroke-width="2.5" stroke-linejoin="round"/>
-  <g fill="none" stroke-linecap="round" stroke-width="5">
-    <path d="M9 47 q5.75 -4.5 11.5 0 t11.5 0 t11.5 0 t11.5 0" stroke="#8CC3DE"/>
-    <path d="M9 56.5 q5.75 -4.5 11.5 0 t11.5 0 t11.5 0 t11.5 0" stroke="#A9CB8C"/>
-  </g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="22" fill="#2F75B5"/><g transform="translate(9 7) scale(.82)"><g fill="none" stroke-width="6.2" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M39.67 34.23 L50.00 7.00 L60.33 34.23" stroke="#0A7A3D"/><path d="M64.66 37.38 L93.75 38.79 L71.04 57.02" stroke="#FFFFFF"/><path d="M69.39 62.11 L77.04 90.21 L52.68 74.25" stroke="#161A1D"/><path d="M47.32 74.25 L22.96 90.21 L30.61 62.11" stroke="#161A1D"/><path d="M28.96 57.02 L6.25 38.79 L35.34 37.38" stroke="#FFFFFF"/></g><g fill="none" stroke="#FFFFFF" stroke-width="4.4" stroke-linecap="round"><path d="M38 49 q3 -3.2 6 0 t6 0 t6 0 t6 0"/><path d="M38 58 q3 -3.2 6 0 t6 0 t6 0 t6 0"/></g></g></svg>

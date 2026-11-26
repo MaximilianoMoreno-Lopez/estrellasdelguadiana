@@ -1,35 +1,27 @@
 <!doctype html>
-<!-- Plantilla para exportar el logo a PNG con Chrome sin cabeza. La usa scripts/marca.sh.
-     ?v=claro|oscuro|cuadrado|icono|og elige la pieza. La marca es la misma que src/components/Logo.astro. -->
+<!-- Plantilla para exportar el logo a PNG con Chrome sin cabeza. La usa scripts/marca.sh, que antes
+     escribe scripts/.marca.js con la marca sacada de src/lib/marca.js. ?v= elige la pieza. -->
 <html><head><meta charset="utf-8">
 <style>
 @font-face { font-family: B; src: url(../node_modules/@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2); font-weight: 200 800; }
-@font-face { font-family: F; font-style: italic; src: url(../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-italic.woff2); font-weight: 100 900; }
 @font-face { font-family: D; src: url(../node_modules/@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2); font-weight: 100 1000; }
 html, body { margin: 0; background: transparent; }
-.lienzo { display: flex; align-items: center; justify-content: center; }
-.logo { display: inline-flex; align-items: center; gap: .38em; line-height: 1; --rio:#2B7397; --dehesa:#4E7A3A; --pre:#1D4E6B; --word:#142E40; }
-.oscuro .logo { --rio:#8CC3DE; --dehesa:#A9CB8C; --pre:#E3A83A; --word:#fff; }
-.marca { height: 1.75em; width: auto; overflow: visible; }
-.texto { display: grid; justify-items: start; }
-.pre { font-family: F; font-style: italic; font-weight: 500; font-size: .46em; margin-bottom: .08em; padding-left: .06em; color: var(--pre); }
-.word { font-family: B; font-weight: 800; letter-spacing: -.035em; color: var(--word); }
-.apilado { flex-direction: column; gap: .25em; }
-.apilado .texto { justify-items: center; }
-.apilado .marca { height: 2.6em; }
+.lienzo { display: flex; align-items: center; justify-content: center; background: #2F75B5; color: #fff; box-sizing: border-box; }
+.word { font-family: B; font-weight: 800; letter-spacing: -.03em; white-space: nowrap; line-height: 1; }
+.sub { font-family: D; font-weight: 600; letter-spacing: .5em; padding-left: .5em; text-transform: uppercase; color: rgba(255,255,255,.88); }
+.marca svg { display: block; width: 100%; height: 100%; }
 </style></head><body>
-<template id="m"><svg class="marca" viewBox="4 2 112 92"><path d="M60.0 5.0 L66.5 21.1 L83.8 22.3 L70.5 33.4 L74.7 50.2 L60.0 41.0 L45.3 50.2 L49.5 33.4 L36.2 22.3 L53.5 21.1Z" fill="#E3A83A" stroke="#E3A83A" stroke-width="3" stroke-linejoin="round"/><g fill="none" stroke-linecap="round" stroke-width="6.5"><path d="M10 66 q12.5 -7 25 0 t25 0 t25 0 t25 0" stroke="var(--rio)"/><path d="M50 76.5 q5 -2.6 10 0 t10 0" stroke="#E3A83A" stroke-width="5"/><path d="M10 87 q12.5 -7 25 0 t25 0 t25 0 t25 0" stroke="var(--dehesa)"/></g></svg></template>
+<script src=".marca.js"></script>
 <script>
-const v = new URLSearchParams(location.search).get('v') || 'claro';
-const m = document.getElementById('m').innerHTML;
-const texto = '<span class="texto"><span class="pre">Estrellas del</span><span class="word">Guadiana</span></span>';
+const v = new URLSearchParams(location.search).get('v') || 'horizontal';
+const m = (px) => `<div class="marca" style="width:${px}px;height:${px}px">${MARCA}</div>`;
+const nombre = (px, sub, centro = true) => `<div style="display:grid;justify-items:${centro ? 'center' : 'start'}"><div class="word" style="font-size:${px}px">Estrellas del Guadiana</div><div class="sub" style="font-size:${sub}px;margin-top:${sub * 1.1}px">Extremadura</div></div>`;
 const piezas = {
-  claro:    { w: 1600, h: 600, fondo: 'transparent', html: `<span class="logo" style="font-size:200px">${m}${texto}</span>` },
-  oscuro:   { w: 1600, h: 600, fondo: 'transparent', clase: 'oscuro', html: `<span class="logo" style="font-size:200px">${m}${texto}</span>` },
-  cuadrado: { w: 1080, h: 1080, fondo: '#FAF6EF', html: `<span class="logo apilado" style="font-size:150px">${m}${texto}</span>` },
-  icono:    { w: 512, h: 512, fondo: '#173F59', clase: 'oscuro', html: `<span class="logo" style="font-size:190px">${m}</span>` },
-  og:       { w: 1200, h: 630, fondo: '#FAF6EF', html: `<div style="text-align:center"><span class="logo" style="font-size:118px">${m}${texto}</span><p style="font-family:D;font-size:34px;color:#55606A;margin:46px 0 0">Asociación sociocultural · Mérida, Extremadura</p></div>` },
+  horizontal: { w: 1800, h: 520, radio: 48, html: `<div style="display:flex;align-items:center;gap:48px">${m(330)}${nombre(112, 38)}</div>` },
+  cuadrado:   { w: 1080, h: 1080, html: `<div style="display:grid;justify-items:center;gap:60px">${m(560)}${nombre(96, 32)}</div>` },
+  icono:      { w: 512, h: 512, radio: 112, html: m(390) },
+  og:         { w: 1200, h: 630, html: `<div style="display:flex;align-items:center;gap:36px">${m(300)}${nombre(70, 24)}</div>` },
 };
 const p = piezas[v];
-document.body.innerHTML = `<div class="lienzo ${p.clase || ''}" style="width:${p.w}px;height:${p.h}px;background:${p.fondo}">${p.html}</div>`;
+document.body.innerHTML = `<div class="lienzo" style="width:${p.w}px;height:${p.h}px;border-radius:${p.radio || 0}px">${p.html}</div>`;
 </script></body></html>
