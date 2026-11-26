@@ -186,23 +186,38 @@ const encinas = [[90, 382, .8], [260, 372, 1], [420, 378, .7], [700, 376, .9], [
 </BaseLayout>
 
 <style>
+  /* La portada ocupa justo la primera pantalla: al entrar se ve el paisaje entero, con la dehesa,
+     el puente y el río abajo del todo. El paisaje se adapta al alto de la ventana (svh) además de al
+     ancho, y el texto se centra en el cielo que queda encima. Si el texto no cabe, la portada crece. */
   .hero {
-    /* El tope mantiene casi la proporción 1440:480 del dibujo para que la estrella no se recorte en pantallas anchas */
-    --land-h: clamp(240px, 36vw, 720px);
+    /* En móvil (vertical) el paisaje gana alto para llenar la pantalla; en escritorio manda el ancho. */
+    --land-h: clamp(220px, min(64vw, 40svh), 720px);
     position: relative;
     overflow: hidden;
-    padding: clamp(48px, 7vw, 100px) 0 calc(var(--land-h) - 16px);
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - var(--nav-h));
+    padding: clamp(28px, 5svh, 88px) 0 calc(var(--land-h) - 16px);
     background-color: #f4e6d3;
     background-image:
       var(--grano),
       radial-gradient(ellipse 55% 60% at 78% 60%, rgba(241, 196, 110, .34), transparent 70%),
       linear-gradient(180deg, #e9e6dc 0%, #f5ead9 48%, #faf2e6 100%);
   }
+  /* En escritorio el texto va a la izquierda, donde las lomas son bajas, y puede montar sobre el
+     cielo del dibujo: basta con dejar libre la franja de la dehesa, el puente y el río. */
   @media (min-width: 960px) {
-    .hero { padding-bottom: clamp(220px, 17vw, 320px); }
+    .hero { --land-h: clamp(220px, min(36vw, 50svh), 720px); padding-bottom: calc(var(--land-h) * .4); }
   }
-  .hero-inner { position: relative; z-index: 1; }
-  .hero h1 { max-width: 14ch; margin-bottom: .4em; }
+  /* Portátiles con poca altura útil (1366 x 768 con la barra del navegador): se compacta el texto
+     para que el río siga entrando en la primera pantalla. */
+  @media (min-width: 960px) and (max-height: 720px) {
+    .hero .eyebrow { margin-bottom: 8px; }
+    .hero .lead { font-size: 1.05rem; line-height: 1.5; }
+    .hero-actions { margin-top: 18px; }
+  }
+  .hero-inner { position: relative; z-index: 1; margin-block: auto; }
+  .hero h1 { max-width: 14ch; margin-bottom: .4em; font-size: min(clamp(2.4rem, 1.4rem + 3.6vw, 4.2rem), 8.4svh); }
   .hero h1 em {
     font-style: italic;
     font-weight: 440;
