@@ -22,8 +22,8 @@ en `astro.config.mjs` y la URL de `public/robots.txt`.
 ## Logo
 Estrella de cinco puntas dibujada como cinco V sueltas (misma construcción que la marca de Estrella del Rif),
 con los colores de la bandera de Extremadura: verde arriba, blanco en los brazos y negro abajo, y dos ondas
-blancas del Guadiana en el centro. Va SIEMPRE sobre el azul de marca #2F75B5 (`--marca`), sin bordes ni sello:
-por eso la cabecera y el pie de la web son de ese azul. Lo eligió la junta a partir de un boceto propio
+blancas del Guadiana en el centro. Va SIEMPRE sobre el azul río de marca #3D7896 (`--marca`, con un degradado suave `--marca-fondo`), sin bordes ni sello:
+por eso la cabecera y el pie de la web son de ese azul. "EXTREMADURA" se reparte al ancho exacto del nombre. Lo eligió la junta a partir de un boceto propio
 (noviembre de 2026); no sustituirlo.
 - Geometría y colores en `src/lib/marca.js` (fuente única). `Logo.astro` y `MarcaOrnamento.astro` la usan.
 - `bash scripts/marca.sh` regenera `public/favicon.svg` y los PNG (logo, logo-cuadrado, icono-512,

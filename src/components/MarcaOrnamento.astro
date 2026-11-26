@@ -5,7 +5,7 @@ interface Props { class?: string }
 const { class: clase } = Astro.props;
 ---
 
-<svg class:list={['marca-orn', clase]} viewBox="0 0 100 100" aria-hidden="true" focusable="false">
+<svg class:list={['marca-orn', clase]} viewBox="-4 -4 108 104" aria-hidden="true" focusable="false">
   <g fill="none" stroke="currentColor" stroke-width={TRAZO.puntas} stroke-linejoin="miter" stroke-miterlimit="10">
     {PUNTAS.map((p) => <path d={p.d} />)}
   </g>

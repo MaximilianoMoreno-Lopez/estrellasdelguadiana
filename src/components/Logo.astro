@@ -1,11 +1,14 @@
 ---
 // Logo horizontal de Estrellas del Guadiana: la marca (src/lib/marca.js) y el nombre en blanco.
-// Solo se usa sobre el azul de marca (cabecera y pie), porque las puntas blancas lo necesitan.
-import { PUNTAS, ONDAS, TRAZO, COLORES } from '../lib/marca.js';
+// Composición: la estrella mide lo mismo que el bloque de texto, y "EXTREMADURA" se reparte letra a
+// letra hasta ocupar el mismo ancho que el nombre, para que el conjunto sea un rectángulo limpio.
+// Solo se usa sobre el azul río de marca (cabecera y pie), porque las puntas blancas lo necesitan.
+import { PUNTAS, ONDAS, TRAZO, COLORES, VIEWBOX } from '../lib/marca.js';
+const sub = 'Extremadura'.toUpperCase().split('');
 ---
 
 <span class="logo">
-  <svg class="marca" viewBox="2 5 96 92" aria-hidden="true" focusable="false">
+  <svg class="marca" viewBox={VIEWBOX} aria-hidden="true" focusable="false">
     <g fill="none" stroke-width={TRAZO.puntas} stroke-linejoin="miter" stroke-miterlimit="10">
       {PUNTAS.map((p) => <path d={p.d} stroke={p.color} />)}
     </g>
@@ -15,28 +18,28 @@ import { PUNTAS, ONDAS, TRAZO, COLORES } from '../lib/marca.js';
   </svg>
   <span class="texto">
     <span class="word">Estrellas del Guadiana</span>
-    <span class="sub">Extremadura</span>
+    <span class="sub" aria-label="Extremadura">{sub.map((l) => <span aria-hidden="true">{l}</span>)}</span>
   </span>
 </span>
 
 <style>
-  .logo { display: inline-flex; align-items: center; gap: .45em; line-height: 1; color: #fff; }
-  .marca { height: 1.9em; width: auto; flex: none; overflow: visible; }
-  .texto { display: grid; justify-items: center; }
+  .logo { display: inline-flex; align-items: center; gap: .5em; line-height: 1; color: #fff; }
+  .marca { height: 1.8em; width: auto; flex: none; }
+  .texto { display: inline-grid; }
   .word {
     font-family: 'Bricolage Grotesque Variable', 'Helvetica Neue', Helvetica, sans-serif;
     font-weight: 800;
-    letter-spacing: -.03em;
+    letter-spacing: -.028em;
     white-space: nowrap;
   }
   .sub {
+    display: flex;
+    justify-content: space-between;
+    margin-top: .42em;
+    padding: 0 .08em;
     font-family: var(--sans);
     font-weight: 600;
     font-size: .36em;
-    letter-spacing: .5em;
-    padding-left: .5em;
-    margin-top: .45em;
-    text-transform: uppercase;
-    color: rgba(255, 255, 255, .86);
+    color: rgba(255, 255, 255, .82);
   }
 </style>

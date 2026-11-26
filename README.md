@@ -48,7 +48,7 @@ Texto en Markdown.
 
 ## Logo
 
-El logo lleva los colores de la bandera de Extremadura y va siempre sobre el azul #2F75B5, porque las puntas
+El logo lleva los colores de la bandera de Extremadura y va siempre sobre el azul #3D7896, porque las puntas
 blancas no se ven sobre fondo claro. Los PNG se regeneran con `bash scripts/marca.sh` (Windows con Chrome instalado).
 
 | Archivo | Uso |

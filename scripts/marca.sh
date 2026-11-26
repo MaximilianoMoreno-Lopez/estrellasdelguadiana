@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 CHROME="${CHROME:-/c/Program Files/Google/Chrome/Application/chrome.exe}"
 DIR="$(pwd -W)"
 node --input-type=module -e "import {marcaSVG} from './src/lib/marca.js'; process.stdout.write(marcaSVG())" > public/favicon.svg
-node --input-type=module -e "import {marcaSVG} from './src/lib/marca.js'; process.stdout.write('window.MARCA=' + JSON.stringify(marcaSVG({ fondo: false })))" > scripts/.marca.js
+node --input-type=module -e "import {marcaSVG, VIEWBOX} from './src/lib/marca.js'; process.stdout.write('window.MARCA=' + JSON.stringify(marcaSVG({ fondo: false })) + ';window.VIEWBOX=' + JSON.stringify(VIEWBOX))" > scripts/.marca.js
 URL="file:///$DIR/scripts/marca.html"
 shot() { "$CHROME" --headless=new --disable-gpu --hide-scrollbars --default-background-color=00000000 \
   --allow-file-access-from-files --window-size="$2" --virtual-time-budget=3000 --screenshot="$DIR/public/$3" "$URL?v=$1" 2>/dev/null; }

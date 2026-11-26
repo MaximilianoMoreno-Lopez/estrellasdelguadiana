@@ -11,8 +11,9 @@
   --dehesa: #3f6b3a;     /* verde encina */
   --estrella: #e3a83a;   /* oro de la estrella */
   --crema: #faf6ef;
-  --marca: #2f75b5;      /* azul de fondo del logo: cabecera y pie */
-  --marca-oscuro: #245f96;
+  --marca: #3d7896;      /* azul río, fondo del logo: cabecera y pie */
+  --marca-oscuro: #33677f;
+  --marca-fondo: linear-gradient(172deg, #4a87a3 0%, #3d7896 55%, #376d88 100%);
 
   /* Tonos derivados */
   --rio-oscuro: #123349;
